@@ -1,0 +1,53 @@
+<div class="page-container">
+  <h2>Product Store</h2>
+
+  
+
+  <!-- Product Grid -->
+  <div class="product-grid" data-bind="foreach: products">
+
+    <div class="product-card">
+
+      <img class="product-img"
+           data-bind="attr:{ src: thumbnail, alt: title }"/>
+
+      <h3 data-bind="text: title"></h3>
+
+      <p class="brand">
+        <span data-bind="text: brand"></span> •
+        <span data-bind="text: category"></span>
+      </p>
+
+      <p class="price">
+        ₹ <span data-bind="text: price"></span>
+        <span class="discount">
+          (<span data-bind="text: discountPercentage"></span>% OFF)
+        </span>
+      </p>
+
+      <p class="rating">
+        ⭐ <span data-bind="text: rating"></span>
+        | Stock: <span data-bind="text: stock"></span>
+      </p>
+
+      <p class="availability"
+         data-bind="text: availabilityStatus || 'In Stock'">
+      </p>
+
+      <p class="description"
+         data-bind="text: description">
+      </p>
+
+      <!-- Tags -->
+      <div class="tags" data-bind="foreach: tags">
+        <span class="tag" data-bind="text: $data"></span>
+      </div>
+
+      <!-- Reviews info -->
+      <p class="reviews">
+        Reviews: <span data-bind="text: reviews ? reviews.length : 0"></span>
+      </p>
+
+    </div>
+  </div>
+</div>

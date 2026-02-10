@@ -1,0 +1,1 @@
+define(["knockout","jquery"],(function(o,n){return new function(){var r=this;r.products=o.observableArray([]),r.loading=o.observable(!0),n.getJSON("https://dummyjson.com/products").done((function(o){r.products(o.products)})).fail((function(o){console.error("API Error",o)})).always((function(){r.loading(!1)}))}}));
